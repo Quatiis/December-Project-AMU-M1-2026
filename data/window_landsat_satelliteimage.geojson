@@ -1,0 +1,8 @@
+{
+"type": "FeatureCollection",
+"name": "window_landsat_satelliteimage",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id": 1, "coordinats": null }, "geometry": { "type": "MultiPolygon", "coordinates": [ [ [ [ 47.850791306679589, -19.248329126401273 ], [ 46.990758092774037, -19.248329126401273 ], [ 46.990547132563925, -18.421224672141179 ], [ 47.851218943142264, -18.425125336072689 ], [ 47.850791306679589, -19.248329126401273 ] ] ] ] } }
+]
+}
