@@ -1,6 +1,6 @@
 const ANKADIVORY_COORDS = [-18.75, 47.45];
 
-// Passe diese Pfade / URLs an deine eigenen Daten an:
+// Pfage noch anpassen
 const YEAR_IMAGES = {
     1985: {
         url: "assets/year_1985.png",
@@ -47,6 +47,29 @@ function createOsmLayer() {
         maxZoom: 19,
         attribution: "&copy; OpenStreetMap contributors"
     });
+}
+
+function createSuggestedSatelliteLayer() {
+    return L.tileLayer(
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+        {
+            maxZoom: 19,
+            attribution: "Tiles &copy; Esri"
+        }
+    );
+}
+
+function createCustomSatelliteLayer() {
+    return L.imageOverlay(CUSTOM_SATELLITE_IMAGE_URL, CUSTOM_SATELLITE_BOUNDS);
+}
+
+function addBaseMapSwitcher(map) {
+    const baseMaps = {
+        "OpenStreetMap": createOsmLayer().addTo(map),
+        "Suggested Satellite (Esri)": createSuggestedSatelliteLayer(),
+        "Custom Satellite Image": createCustomSatelliteLayer()
+    };
+    L.control.layers(baseMaps, null, { position: "topleft" }).addTo(map);
 }
 
 function addYearToggle(map, onYearChange, defaultYear = 1985) {
@@ -98,30 +121,14 @@ function addYearToggle(map, onYearChange, defaultYear = 1985) {
 
 // 0. Framework Map (#map)
 const frameworkMap = L.map("map").setView(ANKADIVORY_COORDS, 12);
-createOsmLayer().addTo(frameworkMap);
+addBaseMapSwitcher(frameworkMap);
 addNorthArrow(frameworkMap);
 addScale(frameworkMap);
 addYearToggle(frameworkMap);
 
-// 1. Administrative Map
+// 1. Administrative Map (ausschließlich OpenStreetMap als Hintergrund)
 const adminMap = L.map("admin-map").setView([-18.8792, 47.5079], 6);
-
-// OpenStreetMap Tiles als Standard-Hintergrund der Administrative Map
-const osmBase = createOsmLayer().addTo(adminMap);
-const suggestedSatellite = L.tileLayer(
-    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-    {
-        maxZoom: 19,
-        attribution: "Tiles &copy; Esri"
-    }
-);
-const customSatellite = L.imageOverlay(CUSTOM_SATELLITE_IMAGE_URL, CUSTOM_SATELLITE_BOUNDS);
-
-const baseMaps = {
-    "OpenStreetMap": osmBase,
-    "Suggested Satellite (Esri)": suggestedSatellite,
-    "Custom Satellite Image": customSatellite
-};
+createOsmLayer().addTo(adminMap);
 
 const adminLayers = {
     a0: L.layerGroup().addTo(adminMap),
@@ -157,12 +164,6 @@ loadGeoJsonIntoGroup(GEOJSON_PATHS.a1, adminLayers.a1, { color: "#2b6cb0", weigh
 loadGeoJsonIntoGroup(GEOJSON_PATHS.a2, adminLayers.a2, { color: "#d69e2e", weight: 1.5, fillOpacity: 0.05 });
 loadGeoJsonIntoGroup(GEOJSON_PATHS.a3, adminLayers.a3, { color: "#805ad5", weight: 1, fillOpacity: 0.05 });
 
-let activeBaseMapName = "OpenStreetMap";
-adminMap.on("baselayerchange", (e) => {
-    activeBaseMapName = e.name;
-    updateLegend();
-});
-
 function updateAdminLevelByZoom() {
     const z = adminMap.getZoom();
     let targetKey = "a0";
@@ -188,16 +189,13 @@ updateAdminLevelByZoom();
 
 addNorthArrow(adminMap);
 addScale(adminMap);
-L.control.layers(baseMaps, null, { position: "topleft" }).addTo(adminMap);
 
 const legendControl = L.control({ position: "bottomleft" });
-let legendDiv = null;
-
-function updateLegend() {
-    if (!legendDiv) return;
+legendControl.onAdd = function () {
+    const legendDiv = L.DomUtil.create("div", "leaflet-map-legend");
     legendDiv.innerHTML = `
         <strong>Legend</strong><br>
-        Base map: <span>${activeBaseMapName}</span><br>
+        Base map: <span>OpenStreetMap</span><br>
         GeoJSONs:
         <ul style="margin:4px 0 0 16px; padding:0;">
             <li>window_landsat_satelliteimage.geojson (50% opacity)</li>
@@ -207,18 +205,13 @@ function updateLegend() {
             <li>geoBoundaries-MDG-ADM3_simplified.geojson</li>
         </ul>
     `;
-}
-
-legendControl.onAdd = function () {
-    legendDiv = L.DomUtil.create("div", "leaflet-map-legend");
-    updateLegend();
     return legendDiv;
 };
 legendControl.addTo(adminMap);
 
 // 2. Urbanisation Map
 const urbanisationMap = L.map("urbanisation-map").setView(ANKADIVORY_COORDS, 13);
-createOsmLayer().addTo(urbanisationMap);
+addBaseMapSwitcher(urbanisationMap);
 addNorthArrow(urbanisationMap);
 addScale(urbanisationMap);
 addYearToggle(urbanisationMap);
