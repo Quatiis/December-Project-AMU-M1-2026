@@ -95,16 +95,18 @@ function addYearToggle(map, onYearChange, defaultYear = 1985) {
 
     setYear(defaultYear);
 }
-// 1. Framework Map
+
+// 0. Framework Map (#map)
 const frameworkMap = L.map("map").setView(ANKADIVORY_COORDS, 12);
 createOsmLayer().addTo(frameworkMap);
 addNorthArrow(frameworkMap);
 addScale(frameworkMap);
 addYearToggle(frameworkMap);
 
-// 2. Administrative Map
+// 1. Administrative Map
 const adminMap = L.map("admin-map").setView([-18.8792, 47.5079], 6);
 
+// OpenStreetMap Tiles als Standard-Hintergrund der Administrative Map
 const osmBase = createOsmLayer().addTo(adminMap);
 const suggestedSatellite = L.tileLayer(
     "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
@@ -116,7 +118,7 @@ const suggestedSatellite = L.tileLayer(
 const customSatellite = L.imageOverlay(CUSTOM_SATELLITE_IMAGE_URL, CUSTOM_SATELLITE_BOUNDS);
 
 const baseMaps = {
-    "Standard OSM": osmBase,
+    "OpenStreetMap": osmBase,
     "Suggested Satellite (Esri)": suggestedSatellite,
     "Custom Satellite Image": customSatellite
 };
@@ -155,14 +157,13 @@ loadGeoJsonIntoGroup(GEOJSON_PATHS.a1, adminLayers.a1, { color: "#2b6cb0", weigh
 loadGeoJsonIntoGroup(GEOJSON_PATHS.a2, adminLayers.a2, { color: "#d69e2e", weight: 1.5, fillOpacity: 0.05 });
 loadGeoJsonIntoGroup(GEOJSON_PATHS.a3, adminLayers.a3, { color: "#805ad5", weight: 1, fillOpacity: 0.05 });
 
-let activeBaseMapName = "Standard OSM";
+let activeBaseMapName = "OpenStreetMap";
 adminMap.on("baselayerchange", (e) => {
     activeBaseMapName = e.name;
     updateLegend();
 });
 
 function updateAdminLevelByZoom() {
-    // Bei niedrigem Zoom (ganz Madagaskar sichtbar) -> a0; bei höherem Zoom -> a1, a2, a3
     const z = adminMap.getZoom();
     let targetKey = "a0";
     if (z >= 10) {
@@ -199,11 +200,11 @@ function updateLegend() {
         Base map: <span>${activeBaseMapName}</span><br>
         GeoJSONs:
         <ul style="margin:4px 0 0 16px; padding:0;">
-            <li>study_area_square.geojson (50% opacity)</li>
-            <li>madagascar_a0.geojson</li>
-            <li>madagascar_a1.geojson</li>
-            <li>madagascar_a2.geojson</li>
-            <li>madagascar_a3.geojson</li>
+            <li>window_landsat_satelliteimage.geojson (50% opacity)</li>
+            <li>geoBoundaries-MDG-ADM0.geojson</li>
+            <li>geoBoundaries-MDG-ADM1.geojson</li>
+            <li>geoBoundaries-MDG-ADM2_simplified.geojson</li>
+            <li>geoBoundaries-MDG-ADM3_simplified.geojson</li>
         </ul>
     `;
 }
@@ -215,7 +216,7 @@ legendControl.onAdd = function () {
 };
 legendControl.addTo(adminMap);
 
-// 3. Urbanisation Map
+// 2. Urbanisation Map
 const urbanisationMap = L.map("urbanisation-map").setView(ANKADIVORY_COORDS, 13);
 createOsmLayer().addTo(urbanisationMap);
 addNorthArrow(urbanisationMap);
