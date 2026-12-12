@@ -1,70 +1,141 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>SpatiotemporalAnalysisAnkadivoryMadagascar</title>
 
-    <style>
-        body{
-            font-family:Arial,sans-serif;
-            margin:0;
-            background:#f5f5f5;
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .hero{
-            height:100vh;
-            background:#1A472A;
-            color:white;
-            display:flex;
-            flex-direction:column;
-            justify-content:center;
-            align-items:center;
-            text-align:center;
-        }
+    <title>Spatiotemporal Analysis Ankadivory Madagascar</title>
 
-        h1{
-            font-size:5rem;
-            margin:0;
-        }
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
 
-        p{
-            font-size:1.3rem;
-        }
+    <link rel="stylesheet" href="style.css">
 
-        .btn{
-            background:white;
-            color:#1A472A;
-            padding:15px 25px;
-            text-decoration:none;
-            border-radius:5px;
-            margin-top:20px;
-        }
-    </style>
 </head>
 
 <body>
 
+<!-- Navigation -->
+
+<nav class="navbar">
+    <div class="logo">
+        :)
+    </div>
+
+    <ul class="nav-links">
+        <li><a href="#study-area">Study Area</a></li>
+        <li><a href="#data">Data</a></li>
+        <li><a href="#methodology">Methodology</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#references">References</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+
 <section class="hero">
 
-<h1>Spatiotemporal Analysis of the Archaeological Site of Ankadivory, Madagascar</h1>
+    <h1>Urban Expansion and Land Use Changes</h1>
 
-<p>
-Interactive webmap showcasing the results.
-</p>
+    <p>
+        Around the Archaeological Site of Ankadivory, Madagascar
+    </p>
 
-<a class="btn" href="#about">
-Learn More
-</a>
+    <a class="btn" href="#study-area">
+        Learn More
+    </a>
+
+</section>
+
+<!-- Study Area -->
+
+<section id="study-area" class="section">
+
+    <h2>Study Area</h2>
+
+    <p>
+        This project explores the urban growth of Madagascars capital city Antananarivo, 
+		with a focus on the archaeological site of Ankadivory, located northwest of Antananarivo, through spatiotemporal remote sensing analysis.
+    </p>
+
+    <div id="map"></div>
+
+    <h3>Administrative Map</h3>
+	
+    <div id="admin-map" class="map-box">
+	</div>
+
+    <figure class="site-figure">
+	
+        <figcaption>archeological site of Ankadivory</figcaption>
+        <img src="assets/ankadivory.jpg" alt="archeological site of Ankadivory">
+    </figure>
 
 </section>
 
-<section id="about" style="padding:60px;">
-<h2>About</h2>
+<!-- Data -->
 
-<p>
-This project explores ???.
-</p>
+<section id="data" class="section alt-bg">
+
+    <h2>Data</h2>
+
+    <p>
+        Text
+    </p>
 
 </section>
+
+<!-- Methodology -->
+
+<section id="methodology" class="section">
+
+    <h2>Methodology</h2>
+
+    <p>
+        Text
+    </p>
+
+</section>
+
+<!-- Results -->
+
+<section id="results" class="section alt-bg">
+
+    <h2>Results</h2>
+
+    <p>
+        Text
+    </p>
+	<h3>Urbanisation Map</h3>
+	
+    <div id="urbanisation-map" class="map-box">
+	</div>
+
+</section>
+
+<!-- References -->
+
+<section id="references" class="section">
+
+    <h2>References</h2>
+
+    <ul>
+        <li>Text</li>
+        
+    </ul>
+
+</section>
+
+<footer>
+
+    © 2026 Rafate Amadou Natalie Farr Juliette Joeffry | Ankadivory Project
+
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/map.js"></script>
 
 </body>
 </html>
